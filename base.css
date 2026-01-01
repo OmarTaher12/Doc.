@@ -1,0 +1,541 @@
+/* ===== BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Cairo, sans-serif;
+}
+
+body {
+    background: #f8f9fa;
+    color: #333;
+    min-height: 100vh;
+    overflow-y: auto; 
+    overflow-x: hidden;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 60px 0;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes countUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+@keyframes featureSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #0d6efd;
+    margin-bottom: 50px;
+    font-weight: bold;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, #0d6efd, #0056b3);
+    border-radius: 2px;
+}
+
+.star-icon {
+    color: #ffc107 !important;
+    margin-right: 5px;
+    font-size: 28px;
+}
+
+/* ===== ENLARGED CARDS WITH VISIBLE IMAGES ===== */
+
+/* Doctor Cards */
+.doctor-card {
+    width: 100% !important;
+    max-width: 380px !important;
+    height: 500px !important;
+    min-height: 500px !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.doctor-card img {
+    width: 100% !important;
+    height: 280px !important;
+    min-height: 280px !important;
+    max-height: 280px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+.doctor-card-content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+}
+
+.doctor-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.doctor-card .specialty {
+    color: #0066cc;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.doctor-card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Department Cards */
+.dept-card {
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 280px !important;
+    min-height: 280px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dept-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.dept-card i {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.dept-card h3 {
+    font-size: 20px;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Review Cards */
+.review-card {
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 240px !important;
+    min-height: 240px !important;
+    padding: 20px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.review-card .review-header {
+    margin-bottom: 12px;
+}
+
+.review-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.review-card .stars {
+    font-size: 16px;
+    color: #ffc107;
+}
+
+.review-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+}
+
+/* Stat Cards */
+.stat-card {
+    width: 100% !important;
+    max-width: 200px !important;
+    height: 160px !important;
+    min-height: 160px !important;
+    padding: 25px 15px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+
+.stat-card p {
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Feature Box */
+.feature-box {
+    width: 100% !important;
+    max-width: 300px !important;
+    height: 180px !important;
+    min-height: 180px !important;
+    padding: 25px 20px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-8px);
+    background: #f0f6ff;
+}
+
+.feature-box h4 {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.feature-box p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Info Items */
+.info-item {
+    width: 100% !important;
+    max-width: 280px !important;
+    padding: 20px;
+    border-radius: 12px;
+    background: white;
+    border-left: 4px solid #0066cc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.info-item h4 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #0066cc;
+}
+
+.info-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Grid Containers */
+.doctors-grid,
+.departments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)) !important;
+    gap: 25px !important;
+    width: 100%;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 25px !important;
+    width: 100%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 20px !important;
+    width: 100%;
+}
+
+.hero-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 25px !important;
+    width: 100%;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+    gap: 25px !important;
+    width: 100%;
+}
+
+/* Dark Mode */
+body.dark-mode .doctor-card {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+body.dark-mode .doctor-card h3 {
+    color: #fff;
+}
+
+body.dark-mode .doctor-card .specialty {
+    color: #66b3ff;
+}
+
+body.dark-mode .doctor-card p {
+    color: #ccc;
+}
+
+body.dark-mode .review-card {
+    background: #1a1a1a;
+    border-color: #333;
+    color: #fff;
+}
+
+body.dark-mode .review-card h4 {
+    color: #fff;
+}
+
+body.dark-mode .review-card p {
+    color: #ccc;
+}
+
+body.dark-mode .feature-box {
+    background: #1a1a1a;
+}
+
+body.dark-mode .feature-box:hover {
+    background: #252525;
+}
+
+body.dark-mode .feature-box h4,
+body.dark-mode .info-item h4 {
+    color: #66b3ff;
+}
+
+body.dark-mode .feature-box p,
+body.dark-mode .info-item p {
+    color: #ccc;
+}
+
+body.dark-mode .info-item {
+    background: #1a1a1a;
+    border-left-color: #0066cc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .doctor-card,
+    .dept-card,
+    .review-card,
+    .feature-box,
+    .info-item {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    .doctors-grid,
+    .departments-grid,
+    .reviews-grid,
+    .hero-features,
+    .info-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+    
+    .doctor-card img {
+        height: 240px !important;
+        min-height: 240px !important;
+    }
+    
+    .doctor-card {
+        height: 450px !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .doctors-grid,
+    .departments-grid,
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+/* ===== GOVERNORATE & CITIES STYLING ===== */
+#doctorSignUpGovernorate,
+#doctorSignUpCity {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: #333;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+#doctorSignUpGovernorate:focus,
+#doctorSignUpCity:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.2);
+}
+
+#doctorSignUpCity:disabled {
+    background: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#doctorSignUpCity:disabled option {
+    color: #999;
+}

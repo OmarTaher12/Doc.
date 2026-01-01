@@ -1,0 +1,962 @@
+/* ===== LOGIN & AUTHENTICATION PAGE ===== */
+#login-page {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: 2000;
+    padding: 30px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+#login-page::-webkit-scrollbar {
+    width: 4px;
+}
+
+#login-page::-webkit-scrollbar-thumb {
+    background: #0066cc;
+    border-radius: 20px;
+}
+
+.auth-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    margin: auto;
+    max-height: 90vh;
+}
+
+.auth-wrapper {
+    flex: 1;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+.auth-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+.auth-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 40px 0; /* ✅ هيخلي الـ scrollbar أقصر من الفورم */
+}
+
+.auth-wrapper::-webkit-scrollbar-thumb {
+    background: #0066cc;
+    border-radius: 20px;
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo h1 {
+    font-size: 48px;
+    color: #0066cc;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.auth-logo p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* ===== USER TYPE SELECTOR ===== */
+.user-type-selector {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.user-type-btn {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-type-btn i {
+    font-size: 28px;
+}
+
+.user-type-btn:hover {
+    border-color: #0066cc;
+    color: #0066cc;
+}
+
+.user-type-btn.active {
+    background: linear-gradient(135deg, #0066cc, #004a99);
+    color: white;
+    border-color: #0066cc;
+}
+
+/* ===== AUTH TABS ===== */
+.auth-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #999;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    position: relative;
+}
+
+.auth-tab:hover {
+    color: #0066cc;
+}
+
+.auth-tab.active-tab {
+    color: #0066cc;
+    border-bottom-color: #0066cc;
+}
+
+.auth-tab.active-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #0066cc;
+    animation: slideIndicator 0.3s ease;
+}
+
+@keyframes slideIndicator {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ===== AUTH FORMS ===== */
+.auth-form {
+    display: none;
+}
+
+.auth-form.active-auth-form {
+    display: block;
+}
+
+.auth-form h2 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-size: 12px;
+}
+
+.error-msg {
+    display: block;
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* ===== PAYMENT METHOD DISPLAY ===== */
+#payment-method-display {
+    margin-bottom: 20px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+/* ===== SUBSCRIPTION INFO ===== */
+.subscription-info {
+    background: #f0f6ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+    border-right: 3px solid #0066cc;
+}
+
+.subscription-info p {
+    margin: 10px 0;
+    color: #333;
+    font-size: 14px;
+}
+
+.subscription-info strong {
+    color: #0066cc;
+    font-size: 16px;
+}
+
+.subscription-info .small {
+    color: #666;
+    font-size: 12px;
+}
+
+/* ===== AUTH BUTTONS ===== */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0066cc, #004a99);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 20px;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 102, 204, 0.3);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== AUTH ILLUSTRATION ===== */
+.auth-image {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: white;
+}
+
+.auth-illustration {
+    text-align: center;
+}
+
+.auth-illustration i {
+    font-size: 100px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.auth-illustration h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.auth-illustration p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* ===== PATIENT FORMS ===== */
+#patient-signin-form,
+#patient-signup-form {
+    display: none;
+}
+
+#patient-signin-form.active-auth-form,
+#patient-signup-form.active-auth-form {
+    display: block;
+}
+
+/* ===== DOCTOR FORMS ===== */
+#doctor-signin-form,
+#doctor-signup-form {
+    display: none;
+}
+
+#doctor-signin-form.active-auth-form,
+#doctor-signup-form.active-auth-form {
+    display: block;
+}
+
+/* ===== DARK MODE FOR AUTH ===== */
+body.dark-mode #login-page {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+}
+
+body.dark-mode .auth-container {
+    background: #0f0f0f;
+    border: 1px solid #333;
+}
+
+body.dark-mode .auth-wrapper {
+    background: #0f0f0f;
+    color: #ffffff;
+}
+
+body.dark-mode .auth-logo h1 {
+    color: #66b3ff;
+}
+
+body.dark-mode .auth-logo p {
+    color: #cccccc;
+}
+
+body.dark-mode .user-type-btn {
+    background: #1a1a1a;
+    border: 2px solid #333;
+    color: #cccccc;
+}
+
+body.dark-mode .user-type-btn:hover {
+    border-color: #66b3ff;
+    color: #66b3ff;
+}
+
+body.dark-mode .user-type-btn.active {
+    background: linear-gradient(135deg, #1a3a52 0%, #0d2438 100%);
+    color: #66b3ff;
+    border-color: #66b3ff;
+}
+
+body.dark-mode.auth-tabs {
+border-bottom: 2px solid #333;
+}
+
+body.dark-mode .auth-tab {
+color: #888;
+}
+
+body.dark-mode .auth-tab:hover { color: 
+#66b3ff; }
+
+body.dark-mode .auth-tab.active-tab {
+color: 
+#66b3ff;
+border-bottom-color: 
+#66b3ff;
+}
+
+body.dark-mode .form-group label {
+color: 
+#ffffff;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+background: 
+#1a1a1a;
+color: 
+#ffffff;
+border: 2px solid #333;
+}
+
+body.dark-mode .form-group input::placeholder {
+color: #666;
+}
+
+body.dark-mode .form-group input:focus, body.dark-mode .form-group select:focus, body.dark-mode .form-group textarea:focus { border-color: 
+#66b3ff; box-shadow: 0 0 0 3px rgba(102, 179, 255, 0.15); }
+
+body.dark-mode .subscription-info {
+background: 
+#1a1a1a;
+border-right: 3px solid 
+#66b3ff;
+}
+
+body.dark-mode .subscription-info p {
+color: 
+#cccccc;
+}
+
+body.dark-mode .subscription-info strong {
+color: 
+#66b3ff;
+}
+
+body.dark-mode .auth-btn {
+background: linear-gradient(135deg, 
+#1a3a52 0%, 
+#0d2438 100%);
+border: 1px solid 
+#66b3ff;
+}
+
+body.dark-mode .auth-btn:hover { background: linear-gradient(135deg, 
+#0d2438 0%, 
+#0a1a2e 100%); box-shadow: 0 8px 20px rgba(102, 179, 255, 0.3); }
+
+body.dark-mode .auth-image {
+background: linear-gradient(135deg, 
+#1a1a1a 0%, 
+#2a2a2a 100%);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+.auth-container {
+flex-direction: column;
+gap: 20px;
+}
+
+
+.auth-wrapper,
+.auth-image {
+    padding: 40px 30px;
+}
+
+.auth-logo h1 {
+    font-size: 36px;
+}
+
+.auth-illustration i {
+    font-size: 80px;
+}
+}
+
+@media (max-width: 768px) {
+#login-page {
+padding: 20px 10px;
+}
+
+
+.auth-container {
+    flex-direction: column;
+    gap: 0;
+    max-height: none;
+    margin: 20px auto;
+}
+
+.auth-wrapper {
+    padding: 30px 20px;
+    max-height: none;
+}
+
+.auth-image {
+    display: none;
+}
+
+.auth-logo h1 {
+    font-size: 32px;
+}
+
+.auth-form h2 {
+    font-size: 18px;
+}
+
+.user-type-selector {
+    flex-direction: column;
+}
+
+.user-type-btn {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.auth-tabs {
+    flex-direction: column;
+}
+
+.auth-tab {
+    border-bottom: none;
+    border-right: 3px solid transparent;
+    padding-right: 15px;
+}
+
+.auth-tab.active-tab {
+    border-bottom: none;
+    border-right-color: #0066cc;
+}
+
+body.dark-mode .auth-tab.active-tab {
+    border-right-color: #66b3ff;
+}
+}
+
+
+
+body.dark-mode .auth-tabs {
+    border-bottom: 2px solid #333;
+}
+
+body.dark-mode .auth-tab {
+    color: #888;
+}
+
+body.dark-mode .auth-tab:hover {
+    color: #66b3ff;
+}
+
+body.dark-mode .auth-tab.active-tab {
+    color: #66b3ff;
+    border-bottom-color: #66b3ff;
+}
+
+body.dark-mode .auth-tab.active-tab::after {
+    background: #66b3ff;
+}
+
+/* ===== PASSWORD VISIBILITY TOGGLE ===== */
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    left: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #666;
+    transition: all 0.3s;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-password-btn:hover {
+    color: #0066cc;
+    transform: scale(1.2);
+}
+
+/* Dark Mode */
+body.dark-mode .toggle-password-btn {
+    color: #888;
+}
+
+body.dark-mode .toggle-password-btn:hover {
+    color: #66b3ff;
+}
+
+/* ===== أضف هذا CSS في نهاية ملف style.css ===== */
+
+/* ===== إصلاح حجم كروت الأقسام نهائياً ===== */
+.dept-card {
+    background: #fff;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: 0.4s ease;
+    border: 3px solid transparent;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 15px;
+    min-height: 200px !important;
+    max-height: 200px !important;
+    height: 200px !important;
+}
+
+.dept-icon {
+    font-size: 48px;
+    color: #0066cc;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.dept-icon i {
+    font-size: 48px !important;
+}
+
+.dept-card h4 {
+    font-size: 20px;
+    color: #0066cc;
+    font-weight: bold;
+    margin: 0;
+    transition: 0.3s;
+    text-align: center;
+}
+
+/* ===== إصلاح profile-body للسكرول ===== */
+.profile-body {
+    padding: 40px 30px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.profile-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.profile-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.profile-body::-webkit-scrollbar-thumb {
+    background: #0066cc;
+    border-radius: 10px;
+}
+
+.profile-body::-webkit-scrollbar-thumb:hover {
+    background: #004a99;
+}
+
+/* Dark Mode */
+body.dark-mode .profile-body::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+body.dark-mode .profile-body::-webkit-scrollbar-thumb {
+    background: #66b3ff;
+}
+
+body.dark-mode .profile-body::-webkit-scrollbar-thumb:hover {
+    background: #99ccff;
+}
+
+/* ===== تحسين عرض الحجوزات في ملف المريض ===== */
+.patient-bookings-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    border-right: 4px solid #0066cc;
+}
+
+.patient-bookings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.patient-bookings-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.patient-bookings-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.patient-bookings-list::-webkit-scrollbar-thumb {
+    background: #0066cc;
+    border-radius: 10px;
+}
+
+.patient-bookings-list::-webkit-scrollbar-thumb:hover {
+    background: #004a99;
+}
+
+/* Dark Mode */
+body.dark-mode .patient-bookings-section {
+    background: #0f0f0f;
+    border-right: 4px solid #66b3ff;
+}
+
+body.dark-mode .patient-bookings-list::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+body.dark-mode .patient-bookings-list::-webkit-scrollbar-thumb {
+    background: #66b3ff;
+}
+
+/* ===== تحسين confirmation details ===== */
+.confirmation-details {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: right;
+    border-right: 4px solid #0066cc;
+}
+
+.confirmation-details p {
+    margin: 12px 0;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.confirmation-details strong {
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+body.dark-mode .confirmation-details {
+    background: #0f0f0f;
+    border-right: 4px solid #66b3ff;
+}
+
+body.dark-mode .confirmation-details p {
+    color: #cccccc;
+}
+
+body.dark-mode .confirmation-details strong {
+    color: #ffffff;
+}
+
+/* ===== تحسين success details ===== */
+.success-details {
+    background: #f0f8f0;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 4px solid #4caf50;
+    text-align: right;
+}
+
+.success-details p {
+    margin: 10px 0;
+    color: #333;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.success-details strong {
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+body.dark-mode .success-details {
+    background: #0f0f0f;
+    border-left: 4px solid #4caf50;
+}
+
+body.dark-mode .success-details p {
+    color: #cccccc;
+}
+
+body.dark-mode .success-details strong {
+    color: #4caf50;
+}
+
+/* ===== نموذج التواصل ===== */
+#contactModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#contactModal .modal-content {
+    background-color: #fff;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease-in-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#contactModal .modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+#contactModal .modal-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#contactModal .modal-content::-webkit-scrollbar-thumb {
+    background: #0066cc;
+    border-radius: 10px;
+}
+
+#contactModal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+#contactModal .modal-header h2 {
+    margin: 0;
+    color: #0066cc;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Dark Mode للنموذج */
+body.dark-mode #contactModal .modal-content {
+    background: #0f0f0f;
+    border: 1px solid #333;
+}
+
+body.dark-mode #contactModal .modal-header {
+    border-bottom: 2px solid #333;
+}
+
+body.dark-mode #contactModal .modal-header h2 {
+    color: #66b3ff;
+}
+
+body.dark-mode #contactModal .modal-content::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+body.dark-mode #contactModal .modal-content::-webkit-scrollbar-thumb {
+    background: #66b3ff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .dept-card {
+        min-height: 180px !important;
+        max-height: 180px !important;
+        height: 180px !important;
+        padding: 30px 20px;
+    }
+    
+    .dept-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .dept-icon i {
+        font-size: 40px !important;
+    }
+    
+    .dept-card h4 {
+        font-size: 18px;
+    }
+    
+    .profile-body {
+        padding: 20px 15px;
+        max-height: 60vh;
+    }
+    
+    #contactModal .modal-content {
+        margin: 20px auto;
+        padding: 20px;
+        max-height: 85vh;
+    }
+}
+
+/* ===== DOCTOR PRICES ===== */
+.prices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.price-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.price-input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.price-input-group input {
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.price-input-group input:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.2);
+}

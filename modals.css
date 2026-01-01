@@ -1,0 +1,476 @@
+/* ===== DOCTORS ===== */
+.doctors-section {
+    display: none;
+    animation: fadeIn 0.6s ease;
+}
+
+.doctors-section.active {
+    display: block;
+}
+
+.dept-name {
+    text-align: center;
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.doctor-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(13, 110, 253, 0.2);
+}
+
+.doctor-image {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+}
+
+.doctor-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-info {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.doctor-info h4 {
+    color: #0d6efd;
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.doctor-speciality {
+    font-size: 14px;
+    color: #0056b3;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.doctor-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.doctor-extra {
+    background: #f0f6ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #555;
+    border-right: 3px solid #0d6efd;
+}
+
+.doctor-extra strong {
+    color: #0056b3;
+}
+
+.doctor-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.doctor-buttons a {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+    border: 2px solid #0d6efd;
+}
+
+.book-btn {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.book-btn:hover {
+    background: #084298;
+    border-color: #084298;
+    transform: translateY(-2px);
+}
+
+.view-btn {
+    background: transparent;
+    color: #0d6efd;
+}
+
+.view-btn:hover {
+    background: #f0f6ff;
+    border-color: #0056b3;
+    color: #0056b3;
+}
+
+/* ===== MODALS - BASE ===== */
+.modal,
+.confirmation-modal,
+.success-modal,
+.profile-modal,
+.logout-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content,
+.confirmation-content,
+.success-content,
+.profile-content,
+.logout-content {
+    background-color: #fff;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease-in-out;
+}
+
+.modal-header,
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.modal-header h2,
+.profile-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 24px;
+}
+
+.close-btn,
+.profile-close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover,
+.profile-close-btn:hover {
+    color: #333;
+}
+
+/* ===== BOOKING MODAL ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #00a8e8;
+    box-shadow: 0 0 5px rgba(0, 168, 232, 0.2);
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.form-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #00a8e8, #0088cc);
+    color: white;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 168, 232, 0.4);
+}
+
+.cancel-btn {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.cancel-btn:hover {
+    background: #e0e0e0;
+}
+
+/* ===== CONFIRMATION MODAL ===== */
+.confirmation-content {
+    padding: 40px;
+    text-align: center;
+}
+
+.confirmation-content h3 {
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.confirmation-details {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: right;
+    border-right: 4px solid #0066cc;
+}
+
+.confirmation-details p {
+    margin: 10px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.confirmation-details strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.confirmation-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.confirmation-buttons button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.confirm-yes {
+    background: linear-gradient(135deg, #4caf50, #45a049);
+    color: white;
+}
+
+.confirm-yes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.confirm-no {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.confirm-no:hover {
+    background: #e0e0e0;
+}
+
+/* ===== SUCCESS MODAL ===== */
+.success-content {
+    padding: 50px 40px;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: bounce 0.5s ease-in-out;
+    color: #4caf50;
+}
+
+.success-content h2 {
+    color: #4caf50;
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.success-content p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.success-details {
+    background: #f0f8f0;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 4px solid #4caf50;
+    text-align: right;
+}
+
+.success-details p {
+    margin: 8px 0;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.close-success-btn {
+    background: linear-gradient(135deg, #4caf50, #45a049);
+    color: white;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.close-success-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+/* ===== LOGOUT MODAL ===== */
+.logout-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.logout-content {
+    padding: 40px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.logout-content h3 {
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.logout-content p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.logout-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.logout-buttons button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-no {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.logout-no:hover {
+    background: #d0d0d0;
+}
+
+.logout-yes {
+    background: linear-gradient(135deg, #ff6b6b, #ff5252);
+    color: white;
+}
+
+.logout-yes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+.modal,
+.confirmation-modal,
+.success-modal,
+.profile-modal,
+.logout-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease-in-out;
+    overflow-y: auto; /* ✅ إضافة */
+}

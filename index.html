@@ -1,0 +1,858 @@
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doc. - دليل الدكاترة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="depatment.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="depatment.css">
+    <link rel="stylesheet" href="dark.css">
+    <link rel="stylesheet" href="modals.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="login.css">
+    
+
+
+
+
+</head>
+<body style="overflow-y: auto;height: auto;">
+<!-- ===== Login & Authentication Page ===== -->
+<div id="login-page">
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- شعار -->
+            <div class="auth-logo">
+                <h1>.Doc</h1>
+                <p>منصة حجز المواعيد الطبية</p>
+            </div>
+
+            <!-- اختيار نوع المستخدم -->
+            <div class="user-type-selector">
+                <button class="user-type-btn active" onclick="selectUserType('patient')">
+                    <i class="fa-solid fa-user-injured"></i>
+                    <span>مريض</span>
+                </button>
+                <button class="user-type-btn" onclick="selectUserType('doctor')">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>دكتور</span>
+                </button>
+            </div>
+
+            <!-- ===== PATIENT SECTION ===== -->
+            <div id="patient-signin-form">
+                <div class="auth-tabs">
+                    <button class="auth-tab active-tab" onclick="switchAuthMode('signin')">تسجيل دخول</button>
+                    <button class="auth-tab" onclick="switchAuthMode('signup')">إنشاء حساب</button>
+                </div>
+
+                <!-- Patient Sign In -->
+                <form class="auth-form active-auth-form" id="sign-in-form" onsubmit="patientSignIn(event); return false;">
+                            <h2>تسجيل دخول كمريض</h2>
+                    
+                    <div class="form-group">
+                        <label for="patientSignInName">اسمك الكامل *<small>باللغة العربية فقط</small> </label>
+                        <input type="text" id="patientSignInName" placeholder="مثال: محمد أحمد" required>
+                        <span class="error-msg" id="patientSignInNameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientSignInPhone">رقم الهاتف *</label>
+                        <input type="tel" id="patientSignInPhone" placeholder="01012345678" required>
+                        <span class="error-msg" id="patientSignInPhoneError"></span>
+                    </div>
+                    <!-- PATIENT SIGN IN PASSWORD -->
+                    <div class="form-group">
+                        <label for="patientSignInPassword">كلمة المرور *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="patientSignInPassword" placeholder="أدخل كلمة المرور" required>
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('patientSignInPassword', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="patientSignInPasswordError"></span>
+                    </div>
+
+                    <button type="submit" class="auth-btn">دخول</button>
+                </form>
+
+                <!-- Patient Sign Up -->
+                <form class="auth-form" id="sign-up-form" onsubmit="patientSignUp(event); return false;">
+                            <h2>إنشاء حساب مريض</h2>
+                    
+                    <div class="form-group">
+                        <label for="patientSignUpName">اسمك الكامل *<small>باللغة العربية فقط</small></label>
+                        <input type="text" id="patientSignUpName" placeholder="مثال: محمد أحمد" required>
+                        <span class="error-msg" id="patientSignUpNameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientSignUpPhone">رقم الهاتف *</label>
+                        <input type="tel" id="patientSignUpPhone" placeholder="01012345678" required>
+                        <span class="error-msg" id="patientSignUpPhoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientSignUpEmail">البريد الإلكتروني *</label>
+                        <input type="email" id="patientSignUpEmail" placeholder="your@email.com" required>
+                        <span class="error-msg" id="patientSignUpEmailError"></span>
+                    </div>
+
+                    <!-- PATIENT SIGN UP PASSWORD -->
+                    <div class="form-group">
+                        <label for="patientSignUpPassword">كلمة المرور *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="patientSignUpPassword" placeholder="أدخل كلمة مرور قوية" required>
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('patientSignUpPassword', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="patientSignUpPasswordError"></span>
+                    </div>
+
+                    <button type="submit" class="auth-btn">إنشاء الحساب</button>
+                </form>
+            </div>
+
+            <!-- ===== DOCTOR SECTION ===== -->
+            <div id="doctor-signin-form" style="display: none;">
+                <div class="auth-tabs">
+                    <button class="auth-tab active-tab" onclick="switchAuthMode('signin')">تسجيل دخول</button>
+                    <button class="auth-tab" onclick="switchAuthMode('signup')">إنشاء حساب</button>
+                </div>
+
+                <!-- Doctor Sign In -->
+                <form class="auth-form active-auth-form" id="sign-in-form" onsubmit="doctorSignIn(event); return false;">
+                            <h2>تسجيل دخول كطبيب</h2>
+                    
+                    <div class="form-group">
+                        <label for="doctorSignInEmail">البريد الإلكتروني *</label>
+                        <input type="email" id="doctorSignInEmail" placeholder="doctor@example.com" required>
+                        <span class="error-msg" id="doctorSignInEmailError"></span>
+                    </div>
+
+                    <!-- DOCTOR SIGN IN PASSWORD -->
+                    <div class="form-group">
+                        <label for="doctorSignInPassword">كلمة المرور *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="doctorSignInPassword" placeholder="أدخل كلمة المرور" required>
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('doctorSignInPassword', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="doctorSignInPasswordError"></span>
+                    </div>
+
+                    <button type="submit" class="auth-btn">دخول</button>
+                </form>
+
+                <!-- Doctor Sign Up -->
+                <form class="auth-form" id="sign-up-form" onsubmit="doctorSignUp(event); return false;">
+                                    <h2>إنشاء حساب طبيب</h2>
+                    
+                    <div class="form-group">
+                        <label for="doctorSignUpName">اسمك الكامل *<small>باللغة العربية فقط</small></label>
+                        <input type="text" id="doctorSignUpName" placeholder="د. محمد أحمد" required>
+                        <span class="error-msg" id="doctorSignUpNameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorSignUpPhone">رقم الهاتف *</label>
+                        <input type="tel" id="doctorSignUpPhone" placeholder="01012345678" required>
+                        <span class="error-msg" id="doctorSignUpPhoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorSignUpEmail">البريد الإلكتروني *</label>
+                        <input type="email" id="doctorSignUpEmail" placeholder="doctor@example.com" required>
+                        <span class="error-msg" id="doctorSignUpEmailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorSignUpDepartment">التخصص الطبي *</label>
+                        <select id="doctorSignUpDepartment" required>
+                            <option value="">اختر التخصص</option>
+                            <option value="باطنة">باطنة</option>
+                            <option value="عظام">عظام</option>
+                            <option value="أطفال">أطفال</option>
+                            <option value="جلدية">جلدية</option>
+                            <option value="قلب">قلب</option>
+                            <option value="أسنان">أسنان</option>
+                            <option value="عيون">عيون</option>
+                            <option value="أنف وأذن وحنجرة">أنف وأذن وحنجرة</option>
+                            <option value="الأعصاب">الأعصاب</option>
+                            <option value="نساء وولادة">نساء وولادة</option>
+                        </select>
+                        <span class="error-msg" id="doctorSignUpDeptError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorSignUpBio">نبذة عنك (حد أقصى 150 كلمة) *</label>
+                        <textarea id="doctorSignUpBio" placeholder="اكتب نبذة مختصرة عن خبرتك..." required></textarea>
+                        <span class="error-msg" id="doctorSignUpBioError"></span>
+                    </div>
+                        <!-- ===== GOVERNORATE & CITIES ===== -->
+                            <div class="form-group">
+                                <label for="doctorSignUpGovernorate">المحافظة *</label>
+                                <select id="doctorSignUpGovernorate" onchange="updateCitiesDropdown()" required>
+                                    <option value="">اختر المحافظة</option>
+                                </select>
+                                <span class="error-msg" id="doctorSignUpGovernorateError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctorSignUpCity">المدينة *</label>
+                                <select id="doctorSignUpCity" required disabled>
+                                    <option value="">اختر المحافظة أولاً</option>
+                                </select>
+                                <span class="error-msg" id="doctorSignUpCityError"></span>
+                            </div>
+
+                    <div class="form-group">
+                        <label for="doctorSignUpAddress">عنوان العيادة بالتفصيل *</label>
+                        <textarea id="doctorSignUpAddress" placeholder="مثال: شارع الجلاء - برج النصر - الدور الثالث" required></textarea>
+                        <span class="error-msg" id="doctorSignUpAddressError"></span>
+                    </div>
+
+                    <!-- أضف بعد حقل العنوان وقبل حقل وسيلة الدفع -->
+                        <div class="form-group">
+                            <label>أسعار الكشف والاستشارات *</label>
+                            <div class="prices-grid">
+                                <div class="price-input-group">
+                                    <label for="doctorSignUpGeneralCheckPrice">كشف عام (جنيه)</label>
+                                    <input type="number" id="doctorSignUpGeneralCheckPrice" min="50" value="150" required>
+                                </div>
+                                <div class="price-input-group">
+                                    <label for="doctorSignUpSpecializedCheckPrice">كشف متخصص (جنيه)</label>
+                                    <input type="number" id="doctorSignUpSpecializedCheckPrice" min="100" value="250" required>
+                                </div>
+                                <div class="price-input-group">
+                                    <label for="doctorSignUpFollowUpPrice">متابعة (جنيه)</label>
+                                    <input type="number" id="doctorSignUpFollowUpPrice" min="50" value="100" required>
+                                </div>
+                                <div class="price-input-group">
+                                    <label for="doctorSignUpConsultationPrice">استشارة (جنيه)</label>
+                                    <input type="number" id="doctorSignUpConsultationPrice" min="100" value="200" required>
+                                </div>
+                                <div class="price-input-group">
+                                    <label for="doctorSignUpTestsPrice">فحوصات (جنيه)</label>
+                                    <input type="number" id="doctorSignUpTestsPrice" min="150" value="300" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doctorSignUpPayment">وسيلة الدفع *</label>
+                            <select id="doctorSignUpPayment" onchange="updatePaymentMethodDisplay()" required>
+                                <option value="">اختر وسيلة الدفع</option>
+                            </select>
+                            <span class="error-msg" id="doctorSignUpPaymentError"></span>
+                        </div>
+
+                        <div id="payment-method-display"></div>
+
+                    <div id="payment-method-display"></div>
+
+                    <div class="form-group">
+                        <label for="doctorSignUpPhoto">صورتك الشخصية (اختياري)</label>
+                        <input type="file" id="doctorSignUpPhoto" accept="image/*">
+                        <small>يفضل صورة واضحة بخلفية محترفة</small>
+                    </div>
+
+                    <!-- DOCTOR SIGN UP PASSWORD -->
+                    <div class="form-group">
+                        <label for="doctorSignUpPassword">كلمة المرور *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="doctorSignUpPassword" placeholder="أدخل كلمة مرور قوية" required>
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('doctorSignUpPassword', this)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="doctorSignUpPasswordError"></span>
+                    </div>
+
+                    <div class="subscription-info">
+                        <p>💳 الاشتراك الشهري: <strong>1500 جنيه مصري</strong></p>
+                        <p class="small">يتضمن: عيادة إلكترونية + حجز المواعيد + التقييمات</p>
+                    </div>
+
+                    <button type="submit" class="auth-btn">تأكيد الاشتراك والتسجيل</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- صورة ديكور -->
+        <div class="auth-image">
+            <div class="auth-illustration">
+                <i class="fa-solid fa-hospital"></i>
+                <h3>أهلاً بك في .Doc</h3>
+                <p>منصتك الموثوقة لحجز المواعيد الطبية</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- ===== Navbar ===== -->
+  <!-- ===== Navbar ===== -->
+<nav>
+    <h1 onclick="goToHome()" style="cursor: pointer; display: flex; align-items: center; gap: 8px; justify-content: center; order: 2; flex: 1;" title="الرئيسية">
+        <i class="fa-solid fa-stethoscope"></i>
+        .Doc
+    </h1>    
+    <div class="nav-left" style="order: 3; flex: 1;">
+        
+        <!-- Departments Dropdown -->
+        <div class="departments-dropdown">
+            <button class="departments-btn" onclick="toggleDepartmentsDropdown()">
+                <i class="fas fa-list-ul"></i> التخصصات
+            </button>
+            <div id="departmentsMenu" class="departments-menu">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+        </div>
+
+        <a onclick="scrollToSection('about')" title="عن الموقع" style="cursor: pointer;">
+            <i class="fas fa-info-circle"></i> عن الموقع
+        </a>
+        <a onclick="scrollToSection('contact')" title="تواصل معنا" style="cursor: pointer;">
+            <i class="fas fa-envelope"></i> تواصل معنا
+        </a>
+        <div class="search-container">
+            <button class="search-icon-left" onclick="doSearch()" title="بحث">
+                <i class="fas fa-search"></i>
+            </button>
+            <input type="text" class="search-box" placeholder="ابحث عن دكتور...">
+            <button class="search-clear-btn" onclick="clearSearch()" style="display:none;" title="حذف">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="searchResults" class="search-results" style="display: none;"></div>
+        </div>
+    </div>
+
+    <div class="nav-buttons" style="order: 1; flex: 1;">
+        <button class="dark-mode-btn" onclick="toggleDarkMode()" title="تبديل المظهر">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="home-btn" onclick="showHome()">
+            <i class="fas fa-home"></i> الرئيسية
+        </button>
+        <button class="back-btn" onclick="showDepartments()">
+            <i class="fas fa-arrow-left"></i> رجوع
+        </button>
+    </div>
+</nav>
+
+    <!-- ===== Home Page ===== -->
+    <div id="home-page">
+        <!-- ===== Hero with Background ===== -->
+        <div class="hero-wrapper">
+            <div class="hero-content">
+                <h2>اختر دكتورك بسهولة <i class="fa-solid fa-user-doctor"></i></h2>
+                <p>دليل شامل للدكاترة المتخصصين في جميع المجالات الطبية</p>
+                <p style="font-size: 16px;">ابدأ برحلتك الطبية الآن واختر التخصص المناسب</p>
+            </div>
+        </div>
+
+        <!-- ===== Features ===== -->
+        <div class="container section-padding reveal">
+            <div class="hero-features">
+                <div class="feature-box">
+                    <h4>🏥 دكاترة متخصصون</h4>
+                    <p>أفضل الخبراء في كل التخصصات الطبية</p>
+                </div>
+                <div class="feature-box">
+                    <h4>⏰ حجز سريع</h4>
+                    <p>احجز موعدك في ثواني معدودة</p>
+                </div>
+                <div class="feature-box">
+                    <h4>📱 سهل وآمن</h4>
+                    <p>تطبيق موثوق وسهل الاستخدام</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Why Choose Us ===== -->
+        <div class="container section-padding" id="about">
+            <div class="info-section reveal">
+                <h3>لماذا تختار موقعنا؟</h3>
+                <p>موقع Doc. يوفر لك أفضل قائمة بالدكاترة والمتخصصين في المنوفية. نحن نسعى لتوفير خدمة صحية متميزة وسهلة الوصول لكل المرضى.</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>✓ توثيق كامل</h4>
+                        <p>جميع الدكاترة معروفون وموثقون بشهادات وخبرات</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>✓ تخصصات متعددة</h4>
+                        <p>خمس تخصصات طبية رئيسية لخدمتك</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>✓ خدمة عملاء</h4>
+                        <p>فريق دعم متخصص يساعدك 24/7</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>✓ مواعيد مرنة</h4>
+                        <p>اختر الموعد المناسب لك بسهولة</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>✓ تقييمات حقيقية</h4>
+                        <p>اقرأ تقييمات المرضى الحقيقية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Departments ===== -->
+        <div class="container section-padding" id="departments">
+            <div class="departments-section active reveal">
+                <h2 class="section-title">التخصصات الطبية</h2>
+                <div class="departments-grid" id="departments-grid">
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Statistics Section ===== -->
+        <div class="container section-padding">
+            <div class="stats-section reveal">
+                <h2 class="section-title" style="color: aliceblue;">إحصائياتنا</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>500+</h3>
+                        <p>دكتور متخصص</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>50,000+</h3>
+                        <p>مريض مرتاح</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>100+</h3>
+                        <p>عيادة موثوقة</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>4.9<span class="star-icon">★</span></h3>
+                        <p>تقييم متوسط</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== How to Use ===== -->
+        <div class="container section-padding">
+            <div class="info-section reveal">
+                <h3>كيفية الاستخدام؟</h3>
+                <p style="text-align: center; margin-bottom: 30px;">اتبع هذه الخطوات البسيطة لحجز موعدك:</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>1️⃣ اختر التخصص</h4>
+                        <p>اختر التخصص الطبي الذي تحتاجه من الخيارات أعلاه</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>2️⃣ اختر الدكتور</h4>
+                        <p>اطلع على قائمة الدكاترة وتفاصيلهم</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>3️⃣ احجز موعد</h4>
+                        <p>اضغط على زرار "حجز موعد" وأكمل البيانات</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>4️⃣ تأكيد الموعد</h4>
+                        <p>سيتم الاتصال بك لتأكيد موعدك الجديد</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>5️⃣ زيارة الطبيب</h4>
+                        <p>توجه إلى العيادة في الموعد المحدد</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>6️⃣ اترك تقييم</h4>
+                        <p>شارك رأيك لمساعدة المرضى الآخرين</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Reviews Section ===== -->
+        <div class="container section-padding">
+            <div class="reviews-section reveal">
+                <h2 class="section-title">آراء المرضى</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4>محمود أحمد</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p>"خدمة ممتازة وموقع سهل الاستخدام. حجزت موعدي في أقل من دقيقة!"</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4>فاطمة علي</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p>"الدكاترة متخصصون جداً وموثوقين. شكراً على هذا الموقع الرائع!"</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h4>سارة محمد</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p>"أفضل موقع لحجز المواعيد الطبية. أنصح الجميع به!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Site Rating Section (Before Footer) ===== -->
+        <div class="container section-padding site-rating-section" id="site-rating">
+            <div class="info-section reveal">
+                <h3>قيم موقعنا</h3>
+                <p style="text-align: center; margin-bottom: 30px;">شارك رأيك في الموقع لمساعدتنا على تحسين الخدمة</p>
+                
+                <div class="site-rating-form">
+                    <div class="form-group">
+                        <label for="siteRatingStars">اختر عدد النجوم:</label>
+                        <div class="star-rating" style="display: flex; gap: 8px; font-size: 48px; justify-content: center;">
+                            <span class="star" onclick="selectSiteStar(1)" data-value="1" style="cursor: pointer; opacity: 0.3; transition: 0.2s; color: #ffc107;">⭐</span>
+                            <span class="star" onclick="selectSiteStar(2)" data-value="2" style="cursor: pointer; opacity: 0.3; transition: 0.2s; color: #ffc107;">⭐</span>
+                            <span class="star" onclick="selectSiteStar(3)" data-value="3" style="cursor: pointer; opacity: 0.3; transition: 0.2s; color: #ffc107;">⭐</span>
+                            <span class="star" onclick="selectSiteStar(4)" data-value="4" style="cursor: pointer; opacity: 0.3; transition: 0.2s; color: #ffc107;">⭐</span>
+                            <span class="star" onclick="selectSiteStar(5)" data-value="5" style="cursor: pointer; opacity: 0.3; transition: 0.2s; color: #ffc107;">⭐</span>
+                        </div>
+                        <input type="hidden" id="selectedSiteRating" value="0">
+                        <p style="margin-top: 10px; font-size: 14px; color: #666; text-align: center;" id="siteRatingText">لم يتم اختيار تقييم</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="siteReviewComment"><strong>تعليقك :</strong></label>
+                        <textarea id="siteReviewComment" placeholder="شارك تجربتك مع الموقع..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; min-height: 70px;"></textarea>
+                    </div>
+                    
+                    <button onclick="submitSiteReview()" class="profile-book-btn" style="width: 100%; margin-top: 15px;">إرسال التقييم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Doctors Page ===== -->
+    <div id="doctors-page" style="display: none;">
+        <div style="padding-top: 100px;">
+            <div class="container section-padding">
+                <div class="doctors-section active" id="doctors-section">
+                    <h2 class="section-title">الدكاترة</h2>
+                    <p class="dept-name" id="selected-dept"></p>
+                    <div class="doctors-grid" id="doctors-grid">
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section-padding">
+                <div class="info-section">
+                    <h3>معلومات مهمة</h3>
+                    <p>عند اختيارك لأحد الدكاترة، تأكد من اطلاعك على جميع التفاصيل المهمة:</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h4>📋 شهادات وتراخيص</h4>
+                            <p>جميع الدكاترة لديهم شهادات معترفة بها</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>⭐ التقييمات</h4>
+                            <p>اقرأ آراء المرضى الذين زاروا من قبل</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>💬 الخبرة</h4>
+                            <p>معرفة سنوات الخبرة والتخصصات الدقيقة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Doctor Dashboard ===== -->
+    <div id="doctor-dashboard" style="display: none;">
+        <div style="padding-top: 100px;">
+            <div class="container section-padding">
+                <div id="doctor-dashboard-content" class="doctor-dashboard-content">
+                    <!-- المحتوى يتم تحديثه ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- ===== Footer ===== -->
+        <footer id="contact">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عن .Doc</h4>
+                    <p>منصة موثوقة لحجز المواعيد الطبية مع أفضل الدكاترة المتخصصين بجميع التخصصات. نحن هنا لخدمتك 24/7</p>
+                </div>
+                <div class="footer-section">
+                    <h4>الخدمات</h4>
+                    <a href="#" onclick="scrollToSection('departments'); return false;">حجز المواعيد</a><br>
+                    <a href="#" onclick="scrollToSection('departments'); return false;">البحث عن دكتور</a><br>
+                    <a href="#" onclick="scrollToSection('home-page'); return false;">التقييمات</a><br>
+                    <a href="#" onclick="scrollToSection('about'); return false;">معلومات طبية</a>
+                </div>
+                <div class="footer-section">
+                    <h4>معلومات</h4>
+                    <a href="#" onclick="openPrivacyPolicy(); return false;">سياسة الخصوصية</a><br>
+                    <a href="#" onclick="openTermsOfService(); return false;">شروط الاستخدام</a><br>
+                    <a href="#" onclick="openFAQ(); return false;">الأسئلة الشائعة</a><br>
+                    <a href="#" onclick="scrollToSection('contact'); return false;">اتصل بنا</a>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p>📱 <a href="tel:+201001234567" style="color: inherit; text-decoration: none;">+20 100 123 4567</a><br>
+                    📧 <a href="mailto:info@doc-clinic.com" style="color: inherit; text-decoration: none;">info@doc-clinic.com</a><br>
+                    📍 شبين الكوم - المنوفية - مصر<br>
+                    🕒 من 8:00 صباحاً إلى 10:00 مساءً يومياً</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Doc. - منصة حجز المواعيد الطبية. جميع الحقوق محفوظة.</p>
+            </div>
+        </footer>
+
+<!-- ===== Booking Modal ===== -->
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>حجز موعد</h2>
+            <button class="close-btn" onclick="closeBookingModal()">&times;</button>
+        </div>
+        
+        <form onsubmit="event.preventDefault(); submitBooking();">
+            <div class="form-group">
+                <label for="patientName">اسمك الكامل *</label>
+                <input type="text" id="patientName" placeholder="مثال: محمد أحمد" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="patientPhone">رقم الهاتف *</label>
+                <input type="tel" id="patientPhone" placeholder="مثال: 01012345678" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="patientEmail">البريد الإلكتروني (اختياري)</label>
+                <input type="email" id="patientEmail" placeholder="مثال: email@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="patientSpecialization">نوع الكشف المطلوب *</label>
+                <select id="patientSpecialization" onchange="updateConsultationPrice()" required>
+                    <option value="">اختر نوع الكشف</option>
+                    <option value="كشف عام">كشف عام - 150 جنيه</option>
+                    <option value="كشف متخصص">كشف متخصص - 250 جنيه</option>
+                    <option value="متابعة">متابعة - 100 جنيه</option>
+                    <option value="استشارة">استشارة - 200 جنيه</option>
+                    <option value="فحوصات">فحوصات - 300 جنيه</option>
+                </select>
+                <small id="consultationPriceInfo" style="color: #0066cc; font-weight: 600; display: none; margin-top: 8px;"></small>
+            </div>
+                        
+            <div class="form-group">
+                <label for="appointmentDate">تاريخ الموعد *</label>
+                <input type="date" id="appointmentDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentTime">وقت الموعد *</label>
+                <select id="appointmentTime" required>
+                    <option value="">اختر الوقت</option>
+                </select>
+                <small>سيتم عرض المواعيد المتاحة حسب ساعات عمل الدكتور</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="patientNotes">ملاحظات إضافية (اختياري)</label>
+                <textarea id="patientNotes" placeholder="وصف الحالة أو أي ملاحظات..."></textarea>
+            </div>
+
+            <!-- Payment Info -->
+            <div class="payment-info-box">
+                <div style="padding: 15px; background: #f0f6ff; border-radius: 8px; border-right: 3px solid #0066cc; margin-bottom: 20px;">
+                    <p style="margin: 0; color: #0066cc; font-weight: 600;">💳 طريقة الدفع</p>
+                    <p style="margin: 8px 0 0 0; color: #666; font-size: 14px;">الدفع في العيادة فقط</p>
+                </div>
+            </div>
+            
+            <div class="form-buttons">
+                <button type="button" class="cancel-btn" onclick="closeBookingModal()">إلغاء</button>
+                <button type="submit" class="submit-btn">التالي</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===== Confirmation Modal ===== -->
+<div id="confirmationModal" class="confirmation-modal">
+    <div class="confirmation-content">
+        <h3>تأكيد حجز الموعد</h3>
+        <p>هل تريد تأكيد حجز الموعد مع البيانات التالية؟</p>
+        
+        <div class="confirmation-details">
+            <p><strong>الدكتور:</strong> <span id="confirmDoctor"></span></p>
+            <p><strong>الاسم:</strong> <span id="confirmName"></span></p>
+            <p><strong>الهاتف:</strong> <span id="confirmPhone"></span></p>
+        </div>
+
+        <!-- Payment Information -->
+        <div style="padding: 15px; background: #f0f6ff; border-radius: 8px; border-right: 3px solid #0066cc; margin: 20px 0;">
+            <p style="margin: 0; color: #0066cc; font-weight: 600;">💰 تفاصيل الدفع</p>
+            <p style="margin: 8px 0 0 0; color: #666; font-size: 14px;"> الدفع في العيادة فقط (لا تثق في اي احد يتواصل معك للحصول علي مبلغ الكشف)</p>
+        </div>
+        
+        <div class="confirmation-buttons">
+            <button class="confirm-no" onclick="closeConfirmationModal()">إلغاء</button>
+            <button class="confirm-yes" onclick="confirmBooking()">نعم، أؤكد</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Success Modal ===== -->
+<div id="successModal" class="success-modal">
+    <div class="success-content">
+        <div class="success-icon">✓</div>
+        <h2>تم تأكيد حجزك!</h2>
+        <p>شكراً لك على ثقتك بنا. سيتم الاتصال بك قريباً لتأكيد الموعد.</p>
+        
+        <div class="success-details">
+            <p><strong>الدكتور:</strong> <span id="successDoctor"></span></p>
+            <p><strong>الاسم:</strong> <span id="successName"></span></p>
+            <p><strong>رقم الهاتف:</strong> <span id="successPhone"></span></p>
+            <p style="margin-top: 15px; border-top: 1px solid #ddd; padding-top: 15px; color: #0066cc; font-weight: 600;">
+                💰 سعر الكشف: <span id="successPrice"></span> جنيه<br>
+                <small style="color: #666; font-weight: normal;"> الدفع في العيادة فقط (لا تثق في اي احد يتواصل معك للحصول علي مبلغ الكشف)</small>
+            </p>
+        </div>
+        
+        <button class="close-success-btn" onclick="closeSuccessModal()">حسناً</button>
+    </div>
+</div>
+
+    <!-- ===== Doctor Profile Modal ===== -->
+    <div id="profileModal" class="profile-modal">
+        <div class="profile-content">
+            <div class="profile-header">
+                <h2>ملف الدكتور</h2>
+                <button class="profile-close-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+            
+            <div class="profile-body">
+                <div class="profile-image">
+                    <img id="profileImage" src="" alt="الدكتور">
+                </div>
+                
+                <div class="profile-info">
+                    <h3 id="profileName">اسم الدكتور</h3>
+                    <div class="profile-specialty" id="profileSpecialty">التخصص</div>
+                    <div class="profile-rating" id="profileExtra">التقييم والخبرة</div>
+                </div>
+                
+                <div class="profile-description" id="profileDescription">
+                    وصف الخبرة والتخصص
+                </div>
+                
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <h4>📚 سنوات الخبرة</h4>
+                        <p id="detailExperience">15 سنة</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>⭐ التقييم</h4>
+                        <p id="detailRating">4.8/5</p>
+                    </div>
+                </div>
+                
+                <div class="profile-address">
+                    <h4>📍 معلومات العيادة والتواصل</h4>
+                    <p><strong>العيادة:</strong> <span id="addressClinic">اسم العيادة</span></p>
+                    <p><strong>📞 الهاتف:</strong> <span id="addressPhone">+20 100 123 4567</span></p>
+                    <p><strong>📧 البريد الإلكتروني:</strong> <span id="addressEmail">info@doc.com</span></p>
+                    <p><strong>🕒 ساعات العمل:</strong> <span id="addressHours">من 8 صباحاً إلى 10 مساءً</span></p>
+                </div>
+                
+                <div style="padding: 35px 0; border-top: 2px solid #f0f0f0; margin-top: 35px;">
+                    <h4 style="color: #0066cc; margin-bottom: 20px; font-size: 18px;">التقييمات</h4>
+                    <div id="doctor-reviews-list" style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+                        <p>جاري التحميل...</p>
+                    </div>
+                    
+                    <div id="add-review-form" style="display: none; margin-top: 30px; padding-top: 30px; border-top: 2px solid #ddd;">
+                        <h5 style="color: #333; margin-bottom: 15px;">أضف تقييماً</h5>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: 600;">اختر عدد النجوم:</label>
+                            <div class="star-rating" style="display: flex; gap: 12px; font-size: 48px; justify-content: center;">
+                                <span class="star" onclick="selectStar(1)" data-value="1" style="cursor: pointer; opacity: 0.3; transition: 0.3s; color: #ffc107;">⭐</span>
+                                <span class="star" onclick="selectStar(2)" data-value="2" style="cursor: pointer; opacity: 0.3; transition: 0.3s; color: #ffc107;">⭐</span>
+                                <span class="star" onclick="selectStar(3)" data-value="3" style="cursor: pointer; opacity: 0.3; transition: 0.3s; color: #ffc107;">⭐</span>
+                                <span class="star" onclick="selectStar(4)" data-value="4" style="cursor: pointer; opacity: 0.3; transition: 0.3s; color: #ffc107;">⭐</span>
+                                <span class="star" onclick="selectStar(5)" data-value="5" style="cursor: pointer; opacity: 0.3; transition: 0.3s; color: #ffc107;">⭐</span>
+                            </div>
+                            <input type="hidden" id="selectedRating" value="0">
+                            <p style="margin-top: 15px; font-size: 16px; color: #666; text-align: center;" id="ratingText">لم يتم اختيار تقييم</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reviewComment" style="display: block; margin-bottom: 8px; font-weight: 600;">التعليق:</label>
+                            <textarea id="reviewComment" placeholder="شارك تجربتك..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; min-height: 70px;"></textarea>
+                        </div>
+                        
+                        <button onclick="submitReview()" class="profile-book-btn" style="width: 100%; margin-top: 15px;">إرسال التقييم</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-footer">
+                <button class="profile-book-btn" onclick="bookFromProfile()">حجز موعد الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="core.js"></script>
+    <script src="auth1.js"></script>
+    <script src="auth2.js"></script>
+    <script src="profile.js"></script>
+    <script src="booking.js"></script>
+    <script src="navigation.js"></script>
+
+<script>
+// إضافة لـ window.onclick الموجود
+document.addEventListener('click', function(event) {
+    const bookingModal = document.getElementById('bookingModal');
+    const confirmationModal = document.getElementById('confirmationModal');
+    const successModal = document.getElementById('successModal');
+    const profileModal = document.getElementById('profileModal');
+    
+    // Reset عند الضغط خارج booking modal
+    if (event.target === bookingModal) {
+        const inputs = bookingModal.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            if (input.type !== 'text' || input.id === 'patientName' || input.id === 'patientPhone') return;
+            input.value = '';
+        });
+    }
+    
+    // Reset عند الضغط خارج profile modal
+    if (event.target === profileModal) {
+        // Reset stars
+        const stars = document.querySelectorAll('#add-review-form .star');
+        stars.forEach(star => {
+            star.style.opacity = '0.3';
+            star.classList.remove('selected');
+        });
+        selectedStarRating = 0;
+        document.getElementById('selectedRating').value = 0;
+        document.getElementById('ratingText').textContent = 'لم يتم اختيار تقييم';
+        document.getElementById('reviewComment').value = '';
+    }
+});
+</script>
+</body>
+</html>
